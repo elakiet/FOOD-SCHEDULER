@@ -222,7 +222,9 @@ export default function FoodScheduler() {
   });
 
   const [toasts, setToasts] = useState([]);
-  const [notifPerm, setNotifPerm] = useState(Notification.permission);
+  const [notifPerm, setNotifPerm] = useState(
+  typeof Notification !== "undefined" ? Notification.permission : "denied"
+);
   const [activeTab, setActiveTab] = useState("today");
   const timersRef = useRef({});
   const toastIdRef = useRef(0);
@@ -240,7 +242,8 @@ export default function FoodScheduler() {
   const removeToast = id => setToasts(t => t.filter(x => x.id !== id));
 
   const requestNotifPermission = async () => {
-    const perm = await Notification.requestPermission();
+  if (typeof Notification === "undefined") return;
+  const perm = await Notification.requestPermission();
     setNotifPerm(perm);
     if (perm === "granted") addToast("Breakfast", "Notifications enabled! 🎉", "You'll be reminded before each meal.");
   };
